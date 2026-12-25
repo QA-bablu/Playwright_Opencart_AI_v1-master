@@ -32,17 +32,43 @@ pipeline {
 
     echo "Running Playwright E2E tests..."
 
-    mkdir -p "$WORKSPACE/custom-report"
-    
-    docker run --rm \
-    -v "$WORKSPACE/custom-report:/app/custom-report" \
+    CONTAINER_NAME="playwright-opencart-$BUILD_NUMBER"
+
+docker create \
+    --name "$CONTAINER_NAME" \
     -e "USERNAME=$USERNAME" \
     -e "PASSWORD=$PASSWORD" \
     -e "WEB_APP_URL=$WEB_APP_URL" \
     playwright-opencart web
 
-    echo "Checking Jenkins report directory..."
+set +e
+docker start -a "$CONTAINER_NAME"
+TEST_EXIT_CODE=$?
+set -e
+
+mkdir -p "$WORKSPACE/custom-report"
+
+docker cp "$CONTAINER_NAME:/app/custom-report/." \
+    "$WORKSPACE/custom-report/" || {
+        docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+        echo "Failed to copy report from container"
+        exit 1
+    }
+
+docker rm "$CONTAINER_NAME"
+
 ls -lah "$WORKSPACE/custom-report"
+
+REPORT_FILE=$(find "$WORKSPACE/custom-report" -maxdepth 1 -name 'report_*.html' -print -quit)
+
+if [ -n "$REPORT_FILE" ]; then
+    cp "$REPORT_FILE" "$WORKSPACE/custom-report/index.html"
+else
+    echo "ERROR: Playwright HTML report was not found!"
+    exit 1
+fi
+
+exit "$TEST_EXIT_CODE"
 '''
                 }
             }
