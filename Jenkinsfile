@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        WEB_APP_URL = 'https://awesomeqa.com/ui/'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -19,8 +23,19 @@ pipeline {
 
         stage('Run E2E Tests') {
             steps {
-                echo 'Running Playwright E2E tests...'
-                sh 'docker run --rm playwright-opencart e2e'
+                withCredentials([
+                    string(credentialsId: 'fakestore-username', variable: 'USERNAME'),
+                    string(credentialsId: 'fakestore-password', variable: 'PASSWORD')
+                ]) {
+                    sh '''
+                        set +x
+                        docker run --rm \
+                          -e USERNAME \
+                          -e PASSWORD \
+                          -e WEB_APP_URL \
+                          playwright-opencart e2e
+                    '''
+                }
             }
         }
     }
@@ -29,7 +44,6 @@ pipeline {
         success {
             echo 'Playwright E2E tests completed successfully!'
         }
-
         failure {
             echo 'Playwright E2E tests failed. Check the console output.'
         }
