@@ -41,7 +41,8 @@ pipeline {
     -e "WEB_APP_URL=$WEB_APP_URL" \
     playwright-opencart web
 
-    cp "$WORKSPACE"/custom-report/report_*.html "$WORKSPACE"/custom-report/index.html
+    echo "Checking Jenkins report directory..."
+ls -lah "$WORKSPACE/custom-report"
 '''
                 }
             }
