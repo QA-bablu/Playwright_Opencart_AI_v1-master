@@ -33,6 +33,7 @@ pipeline {
     echo "Running Playwright E2E tests..."
 
     docker run --rm \
+    -v "$WORKSPACE/custom-report:/app/custom-report" \
     -e "USERNAME=$USERNAME" \
     -e "PASSWORD=$PASSWORD" \
     -e "WEB_APP_URL=$WEB_APP_URL" \
@@ -44,11 +45,24 @@ pipeline {
     }
 
     post {
-        success {
-            echo 'Docker environment verification completed successfully!'
-        }
-        failure {
-            echo 'Pipeline failed. Check the console output.'
-        }
+    always {
+        publishHTML(target: [
+            allowMissing: true,
+            alwaysLinkToLastBuild: true,
+            keepAll: true,
+            reportDir: 'custom-report',
+            reportFiles: 'report_*.html',
+            reportName: 'Playwright HTML Report',
+            reportTitles: 'Playwright Test Results'
+        ])
     }
+
+    success {
+        echo 'Playwright tests and report publishing completed!'
+    }
+
+    failure {
+        echo 'Pipeline failed. Check the console output and test report.'
+    }
+}
 }
