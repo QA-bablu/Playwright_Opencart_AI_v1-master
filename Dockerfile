@@ -1,8 +1,8 @@
 # =============================================================================
 # Dockerfile — Playwright + TypeScript Automation Framework
 # =============================================================================
-# Base image with Playwright v1.62.0, Node.js, and system dependencies
-FROM mcr.microsoft.com/playwright:v1.62.0-noble
+# Base image with Playwright v1.66.1, Node.js, and system dependencies
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
 
 # Set working directory
 WORKDIR /app
