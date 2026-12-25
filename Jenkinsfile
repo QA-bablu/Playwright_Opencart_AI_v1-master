@@ -35,6 +35,7 @@ pipeline {
     mkdir -p "$WORKSPACE/custom-report"
     
     docker run --rm \
+    cp "$WORKSPACE"/custom-report/report_*.html "$WORKSPACE"/custom-report/index.html
     -v "$WORKSPACE/custom-report:/app/custom-report" \
     -e "USERNAME=$USERNAME" \
     -e "PASSWORD=$PASSWORD" \
@@ -53,7 +54,7 @@ pipeline {
             alwaysLinkToLastBuild: true,
             keepAll: true,
             reportDir: 'custom-report',
-            reportFiles: 'report_*.html',
+            reportFiles: 'index.html',
             reportName: 'Playwright HTML Report',
             reportTitles: 'Playwright Test Results'
         ])
