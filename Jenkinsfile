@@ -32,6 +32,8 @@ pipeline {
 
     echo "Running Playwright E2E tests..."
 
+    mkdir -p "$WORKSPACE/custom-report"
+    
     docker run --rm \
     -v "$WORKSPACE/custom-report:/app/custom-report" \
     -e "USERNAME=$USERNAME" \
