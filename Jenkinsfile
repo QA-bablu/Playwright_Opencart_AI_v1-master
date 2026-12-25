@@ -33,10 +33,10 @@ pipeline {
     echo "Running Playwright E2E tests..."
 
     docker run --rm \
-        -e "USERNAME=$USERNAME" \
-        -e "PASSWORD=$PASSWORD" \
-        -e "WEB_APP_URL=$WEB_APP_URL" \
-        playwright-opencart e2e
+    -e "USERNAME=$USERNAME" \
+    -e "PASSWORD=$PASSWORD" \
+    -e "WEB_APP_URL=$WEB_APP_URL" \
+    playwright-opencart web
 '''
                 }
             }
