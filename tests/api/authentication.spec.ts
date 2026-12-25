@@ -9,11 +9,13 @@ const BASE_URL = process.env.API_BASE_URL || Routes.BASE_URL;
 const VALID_USERNAME = process.env.FAKESTORE_USERNAME || environment.parsed?.USERNAME;
 const VALID_PASSWORD = process.env.FAKESTORE_PASSWORD || environment.parsed?.PASSWORD;
 
-if (!VALID_USERNAME || !VALID_PASSWORD) {
-    throw new Error('USERNAME and PASSWORD must be configured for FakeStore API authentication tests.');
-}
-
 test.describe('FakeStore Authentication API Tests', () => {
+
+    test.skip(
+        !VALID_USERNAME || !VALID_PASSWORD,
+        'Skipping API tests because credentials are not configured.'
+    );
+
     test('POST - Successful login @master @sanity @api', async ({ request }) => {
         const response = await request.post(`${BASE_URL}${Routes.AUTH_LOGIN}`, {
             data: {

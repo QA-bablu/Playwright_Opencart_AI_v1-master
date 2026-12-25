@@ -7,6 +7,7 @@ node_modules/
 
 # Environment & secrets 
 .env
+jenkins_home_backup.tar.gz
 
 #  Playwright test artifacts 
 /test-results/
