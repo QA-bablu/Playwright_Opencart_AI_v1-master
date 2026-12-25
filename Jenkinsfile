@@ -28,28 +28,16 @@ pipeline {
                     string(credentialsId: 'fakestore-password', variable: 'PASSWORD')
                 ]) {
                     sh '''
-                        set +x
+    set +x
 
-                        if [ -z "$USERNAME" ]; then
-                            echo "ERROR: Jenkins USERNAME is empty"
-                            exit 1
-                        fi
+    echo "Running Playwright E2E tests..."
 
-                        if [ -z "$PASSWORD" ]; then
-                            echo "ERROR: Jenkins PASSWORD is empty"
-                            exit 1
-                        fi
-
-                        echo "Jenkins credentials are available"
-
-                        docker run --rm \
-                            -e "USERNAME=$USERNAME" \
-                            -e "PASSWORD=$PASSWORD" \
-                            -e "WEB_APP_URL=$WEB_APP_URL" \
-                            --entrypoint /bin/bash \
-                            playwright-opencart \
-                            -c 'if [ -n "$USERNAME" ] && [ -n "$PASSWORD" ] && [ -n "$WEB_APP_URL" ]; then echo "Docker received all required environment variables"; else echo "Docker environment variables are missing"; exit 1; fi'
-                    '''
+    docker run --rm \
+        -e "USERNAME=$USERNAME" \
+        -e "PASSWORD=$PASSWORD" \
+        -e "WEB_APP_URL=$WEB_APP_URL" \
+        playwright-opencart e2e
+'''
                 }
             }
         }
