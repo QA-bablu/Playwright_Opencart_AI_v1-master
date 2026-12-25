@@ -3,27 +3,35 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout Verification') {
+        stage('Checkout') {
             steps {
-                echo 'Successfully connected to GitHub!'
+                echo 'Source code checked out from GitHub'
                 sh 'git --version'
             }
         }
 
-        stage('Pipeline Verification') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Jenkins pipeline is working successfully!'
+                echo 'Building Playwright Docker image...'
+                sh 'docker build -t playwright-opencart .'
+            }
+        }
+
+        stage('Run E2E Tests') {
+            steps {
+                echo 'Running Playwright E2E tests...'
+                sh 'docker run --rm playwright-opencart e2e'
             }
         }
     }
 
     post {
         success {
-            echo 'Build completed successfully!'
+            echo 'Playwright E2E tests completed successfully!'
         }
 
         failure {
-            echo 'Build failed. Please check the console output.'
+            echo 'Playwright E2E tests failed. Check the console output.'
         }
     }
 }

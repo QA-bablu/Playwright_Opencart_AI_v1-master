@@ -3,7 +3,6 @@ node_modules
 
 #  Environment & secrets
 .env
-.env.example
 
 #  Test artifacts (bind-mounted at runtime, not part of the image)
 test-results
@@ -21,13 +20,11 @@ prompts/
 *.md
 
 #  CI/CD & platform-specific config
-Jenkinsfile
 env_setup.bat
 docker-compose.yml
 
 #  Docker build self-exclusion
-Dockerfile
-.dockerignore
+
 
 #  Version control & meta
 .git
