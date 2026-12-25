@@ -30,9 +30,9 @@ pipeline {
                     sh '''
                         set +x
                         docker run --rm \
-                          -e USERNAME \
-                          -e PASSWORD \
-                          -e WEB_APP_URL \
+                          -e "USERNAME=$USERNAME" \
+                          -e "PASSWORD=$PASSWORD" \
+                          -e "WEB_APP_URL=$WEB_APP_URL" \
                           playwright-opencart e2e
                     '''
                 }
